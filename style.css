@@ -184,7 +184,7 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 /* Social Icons */
 .social-icons {
   display: flex;
-  gap: 18px;
+  gap: 28px;
   margin-top: 12px;
 }
 
