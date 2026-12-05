@@ -55,79 +55,116 @@
 <div class="hero-graphic" aria-hidden="true">
     <svg viewBox="0 0 280 120" fill="none" xmlns="http://w3.org">
       
-      <div style="text-align: center; padding: 20px;">
-  <svg xmlns="http://w3.org" viewBox="0 0 400 520" style="max-width: 380px; width: 100%; height: auto; background: #0f172a; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
+ <div style="text-align: center; padding: 20px;">
+  <svg xmlns="http://w3.org" viewBox="0 0 400 500" style="max-width: 360px; width: 100%; height: auto; overflow: visible;">
     <defs>
-      <!-- Leuchteffekt (Glow) -->
-      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="3.5" result="blur" />
-        <feMerge>
-          <feMergeNode in="blur" />
-          <feMergeNode in="SourceGraphic" />
-        </feMerge>
+      <!-- Sanfter Schlagschatten für Tiefe auf hellem Hintergrund -->
+      <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.15"/>
       </filter>
 
-      <!-- Farbverlauf für den Baum -->
-      <linearGradient id="treeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="0%" stop-color="#4ade80" />
+      <!-- Farbverlauf für vordere Spiralbögen -->
+      <linearGradient id="frontSpiral" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#15803d" />
         <stop offset="50%" stop-color="#22c55e" />
-        <stop offset="100%" stop-color="#15803d" />
+        <stop offset="100%" stop-color="#166534" />
       </linearGradient>
+
+      <!-- Farbverlauf für hintere Spiralbögen (Tiefenwirkung) -->
+      <linearGradient id="backSpiral" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#052e16" stop-opacity="0.45" />
+        <stop offset="50%" stop-color="#14532d" stop-opacity="0.65" />
+        <stop offset="100%" stop-color="#052e16" stop-opacity="0.45" />
+      </linearGradient>
+
+      <!-- Goldener Stern-Verlauf -->
+      <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fef08a" />
+        <stop offset="50%" stop-color="#eab308" />
+        <stop offset="100%" stop-color="#a16207" />
+      </linearGradient>
+
+      <!-- 3D-Kugeln -->
+      <radialGradient id="orbRed" cx="35%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fda4af" />
+        <stop offset="45%" stop-color="#e11d48" />
+        <stop offset="100%" stop-color="#881337" />
+      </radialGradient>
+      <radialGradient id="orbBlue" cx="35%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#bae6fd" />
+        <stop offset="45%" stop-color="#0284c7" />
+        <stop offset="100%" stop-color="#0c4a6e" />
+      </radialGradient>
+      <radialGradient id="orbGold" cx="35%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#fef08a" />
+        <stop offset="45%" stop-color="#d97706" />
+        <stop offset="100%" stop-color="#78350f" />
+      </radialGradient>
     </defs>
 
-    <!-- Dezentes Koordinatenkreuz im Hintergrund -->
-    <g stroke="#1e293b" stroke-width="1">
-      <line x1="200" y1="30" x2="200" y2="465" />
-      <line x1="40" y1="430" x2="360" y2="430" />
-      <!-- Hüllkurve (Kegel) -->
-      <line x1="200" y1="75" x2="70" y2="420" stroke-dasharray="4,4" stroke="#334155" />
-      <line x1="200" y1="75" x2="330" y2="420" stroke-dasharray="4,4" stroke="#334155" />
+    <!-- Dezente Kegel-Hülllinien (passen sich durch Transparenz jedem Hintergrund an) -->
+    <g stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3,4">
+      <line x1="200" y1="68" x2="72" y2="415" />
+      <line x1="200" y1="68" x2="328" y2="415" />
+      <!-- Dezente Mittelachse -->
+      <line x1="200" y1="35" x2="200" y2="455" stroke-dasharray="2,3" />
     </g>
 
-    <!-- Stamm als Zylinder-Projektion -->
-    <rect x="184" y="425" width="32" height="35" rx="3" fill="#78350f" stroke="#92400e" stroke-width="1" />
+    <!-- Stamm (dezenter Zylinder) -->
+    <rect x="187" y="415" width="26" height="32" rx="3" fill="#78350f" opacity="0.85" />
 
-    <!-- Hintere Windungen der 3D-Spirale (dunkler, dünner für 3D-Effekt) -->
-    <g fill="none" stroke="#14532d" stroke-width="2.5" stroke-linecap="round">
-      <path d="M 185,105 C 185,95 215,95 215,105" />
-      <path d="M 168,155 C 168,140 232,140 232,155" />
-      <path d="M 148,210 C 148,190 252,190 252,210" />
-      <path d="M 126,270 C 126,245 274,245 274,270" />
-      <path d="M 102,335 C 102,305 298,305 298,335" />
-      <path d="M 78,405 C 78,370 322,370 322,405" />
+    <!-- Hintere Spiral-Bögen (laufen hinter der Achse lang) -->
+    <g fill="none" stroke="url(#backSpiral)" stroke-width="4" stroke-linecap="round">
+      <path d="M 186,102 C 186,93 214,93 214,102" />
+      <path d="M 168,150 C 168,136 232,136 232,150" />
+      <path d="M 148,204 C 148,185 252,185 252,204" />
+      <path d="M 126,264 C 126,240 274,240 274,264" />
+      <path d="M 102,330 C 102,300 298,300 298,330" />
+      <path d="M 78,402 C 78,366 322,366 322,402" />
     </g>
 
-    <!-- Vordere Windungen der 3D-Spirale (leuchtend grün) -->
-    <g fill="none" stroke="url(#treeGrad)" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)">
-      <path d="M 200,80 C 218,88 218,98 185,105" />
-      <path d="M 215,105 C 240,122 240,140 168,155" />
-      <path d="M 168,155 C 130,175 130,195 252,210" />
-      <path d="M 252,210 C 295,230 295,250 126,270" />
-      <path d="M 126,270 C 80,295 80,315 298,335" />
-      <path d="M 298,335 C 345,360 345,385 78,405" />
-      <path d="M 78,405 C 65,418 130,425 200,425" />
+    <!-- Vordere Spiral-Bögen (schwingen elegant nach vorne) -->
+    <g fill="none" stroke="url(#frontSpiral)" stroke-linecap="round" filter="url(#softShadow)">
+      <path d="M 200,76 C 218,84 218,95 186,102" stroke-width="4.5" />
+      <path d="M 214,102 C 242,118 242,136 168,150" stroke-width="5.5" />
+      <path d="M 168,150 C 128,170 128,190 252,204" stroke-width="6.5" />
+      <path d="M 252,204 C 296,225 296,246 126,264" stroke-width="7.5" />
+      <path d="M 126,264 C 78,290 78,312 298,330" stroke-width="8.5" />
+      <path d="M 298,330 C 346,356 346,382 78,402" stroke-width="9.5" />
+      <path d="M 78,402 C 66,414 135,418 200,418" stroke-width="8" />
     </g>
 
-    <!-- Leuchtende Datenpunkte / Kugeln auf der Kurve -->
-    <g filter="url(#glow)">
-      <circle cx="212" cy="95" r="4" fill="#f43f5e" />
-      <circle cx="152" cy="175" r="4.5" fill="#38bdf8" />
-      <circle cx="272" cy="235" r="5" fill="#fbbf24" />
-      <circle cx="105" cy="300" r="5.5" fill="#c084fc" />
-      <circle cx="318" cy="368" r="6" fill="#f43f5e" />
-      <circle cx="95" cy="412" r="5" fill="#38bdf8" />
+    <!-- Goldene Begleit-Funktionslinie (feine zweite Phase) -->
+    <g fill="none" stroke="#eab308" stroke-width="1.5" stroke-opacity="0.75" stroke-linecap="round">
+      <path d="M 200,76 C 222,86 222,98 184,106" />
+      <path d="M 216,106 C 246,122 246,140 166,155" />
+      <path d="M 166,155 C 124,175 124,195 254,209" />
+      <path d="M 254,209 C 300,230 300,251 124,269" />
+      <path d="M 124,269 C 74,295 74,317 300,335" />
+      <path d="M 300,335 C 350,361 350,387 76,407" />
     </g>
 
-    <!-- Stern an der Spitze (0, H) -->
-    <polygon points="200,48 205,63 221,63 208,72 213,87 200,78 187,87 192,72 179,63 195,63" 
-             fill="#fde047" filter="url(#glow)" />
+    <!-- Plastische 3D-Kugeln auf der Kurve -->
+    <g filter="url(#softShadow)">
+      <circle cx="212" cy="92" r="5" fill="url(#orbRed)" />
+      <circle cx="152" cy="172" r="6" fill="url(#orbBlue)" />
+      <circle cx="272" cy="232" r="6.5" fill="url(#orbGold)" />
+      <circle cx="105" cy="296" r="7" fill="url(#orbRed)" />
+      <circle cx="318" cy="364" r="7.5" fill="url(#orbBlue)" />
+      <circle cx="135" cy="414" r="6" fill="url(#orbGold)" />
+    </g>
 
-    <!-- Parametrische Gleichung unten -->
-    <text x="200" y="492" text-anchor="middle" font-family="'Cambria Math', 'Times New Roman', serif" font-size="14" fill="#94a3b8">
-      r(t) = ( R(1 - t)·cos(ωt),  R(1 - t)·sin(ωt),  H·t )
+    <!-- Stern an der Spitze -->
+    <polygon points="200,42 206,58 223,58 209,68 214,84 200,74 186,84 191,68 177,58 194,58" 
+             fill="url(#goldStar)" filter="url(#softShadow)" />
+
+    <!-- Mathematische Formel (nutzt automatisch die Schriftfarbe deiner Webseite) -->
+    <text x="200" y="482" text-anchor="middle" font-family="'Cambria Math', 'Times New Roman', serif" font-size="15" fill="currentColor" opacity="0.85">
+      r(t) = ( R(1 − t) cos(ωt),  R(1 − t) sin(ωt),  H·t )
     </text>
   </svg>
 </div>
+
 
 
   </div>
