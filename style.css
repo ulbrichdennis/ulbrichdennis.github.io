@@ -256,12 +256,13 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 /* Archiv-Hinweis */
 /* Archiv-Hinweis (an das kühle Blau-Grau-Design angepasst) */
 .archive-notice {
-  background-color: #f8fafc;           /* Sehr helles Schiefergrau, passend zu .project-box */
-  border: 1px solid #cbd5e1;           /* Dezenter kühler Rahmen */
-  border-left: 4px solid var(--primary-color); /* Nutzt direkt dein dunkles Akzent-Blau */
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--primary-color);
   border-radius: 8px;
   padding: 12px 16px;
-  margin-bottom: 16px;
+  margin-top: 14px;
+  margin-bottom: 0;
 }
 
 .archive-notice p {
