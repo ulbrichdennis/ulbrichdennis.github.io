@@ -55,74 +55,80 @@
 <div class="hero-graphic" aria-hidden="true">
     <svg viewBox="0 0 280 120" fill="none" xmlns="http://w3.org">
       
-      <div style="text-align: center; font-family: 'Cambria Math', 'Times New Roman', serif; padding: 20px;">
-  <svg xmlns="http://w3.org" viewBox="0 0 400 520" style="max-width: 380px; width: 100%; height: auto; background: #fcfcfc; border: 1px solid #e0e0e0; border-radius: 8px;">
+      <div style="text-align: center; padding: 20px;">
+  <svg xmlns="http://w3.org" viewBox="0 0 400 520" style="max-width: 380px; width: 100%; height: auto; background: #0f172a; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">
     <defs>
-      <!-- Pfeilspitzen für die Achsen -->
-      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M 0 1 L 10 5 L 0 9 z" fill="#333" />
-      </marker>
+      <!-- Leuchteffekt (Glow) -->
+      <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="3.5" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <!-- Farbverlauf für den Baum -->
+      <linearGradient id="treeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#4ade80" />
+        <stop offset="50%" stop-color="#22c55e" />
+        <stop offset="100%" stop-color="#15803d" />
+      </linearGradient>
     </defs>
 
-    <!-- Dezentes Koordinatengitter -->
-    <g stroke="#eeeeee" stroke-width="1">
-      <line x1="50" y1="80" x2="350" y2="80" />
-      <line x1="50" y1="160" x2="350" y2="160" />
-      <line x1="50" y1="240" x2="350" y2="240" />
-      <line x1="50" y1="320" x2="350" y2="320" />
-      <line x1="50" y1="400" x2="350" y2="400" />
-      <line x1="100" y1="40" x2="100" y2="470" />
-      <line x1="300" y1="40" x2="300" y2="470" />
+    <!-- Dezentes Koordinatenkreuz im Hintergrund -->
+    <g stroke="#1e293b" stroke-width="1">
+      <line x1="200" y1="30" x2="200" y2="465" />
+      <line x1="40" y1="430" x2="360" y2="430" />
+      <!-- Hüllkurve (Kegel) -->
+      <line x1="200" y1="75" x2="70" y2="420" stroke-dasharray="4,4" stroke="#334155" />
+      <line x1="200" y1="75" x2="330" y2="420" stroke-dasharray="4,4" stroke="#334155" />
     </g>
 
-    <!-- Koordinatenachsen -->
-    <g stroke="#333" stroke-width="1.5" marker-end="url(#arrow)">
-      <!-- y-Achse -->
-      <line x1="200" y1="480" x2="200" y2="30" />
-      <!-- x-Achse -->
-      <line x1="30" y1="420" x2="370" y2="420" />
-    </g>
-    <text x="212" y="42" font-size="16" font-style="italic" fill="#333">y</text>
-    <text x="360" y="410" font-size="16" font-style="italic" fill="#333">x</text>
+    <!-- Stamm als Zylinder-Projektion -->
+    <rect x="184" y="425" width="32" height="35" rx="3" fill="#78350f" stroke="#92400e" stroke-width="1" />
 
-    <!-- Stamm als Intervall [-a, a] -->
-    <rect x="182" y="420" width="36" height="45" fill="#8b5a2b" stroke="#4a2e12" stroke-width="1.5" />
-
-    <!-- Einhüllende Geraden (gestrichelt) -->
-    <g stroke="#999" stroke-width="1" stroke-dasharray="4,4">
-      <line x1="200" y1="85" x2="65" y2="410" />
-      <line x1="200" y1="85" x2="335" y2="410" />
+    <!-- Hintere Windungen der 3D-Spirale (dunkler, dünner für 3D-Effekt) -->
+    <g fill="none" stroke="#14532d" stroke-width="2.5" stroke-linecap="round">
+      <path d="M 185,105 C 185,95 215,95 215,105" />
+      <path d="M 168,155 C 168,140 232,140 232,155" />
+      <path d="M 148,210 C 148,190 252,190 252,210" />
+      <path d="M 126,270 C 126,245 274,245 274,270" />
+      <path d="M 102,335 C 102,305 298,305 298,335" />
+      <path d="M 78,405 C 78,370 322,370 322,405" />
     </g>
 
-    <!-- Der Baum als gedämpfte Schwingung (Zickzack-Sinus-Kurve) -->
-    <path d="M 200,85 
-             C 225,105 225,115 200,125
-             C 165,140 165,155 200,170
-             C 250,190 250,205 200,220
-             C 135,245 135,260 200,275
-             C 280,300 280,320 200,335
-             C 100,365 100,385 200,400
-             C 320,415 320,420 200,420" 
-          fill="none" stroke="#1b7a2e" stroke-width="4" stroke-linecap="round" />
+    <!-- Vordere Windungen der 3D-Spirale (leuchtend grün) -->
+    <g fill="none" stroke="url(#treeGrad)" stroke-width="4.5" stroke-linecap="round" filter="url(#glow)">
+      <path d="M 200,80 C 218,88 218,98 185,105" />
+      <path d="M 215,105 C 240,122 240,140 168,155" />
+      <path d="M 168,155 C 130,175 130,195 252,210" />
+      <path d="M 252,210 C 295,230 295,250 126,270" />
+      <path d="M 126,270 C 80,295 80,315 298,335" />
+      <path d="M 298,335 C 345,360 345,385 78,405" />
+      <path d="M 78,405 C 65,418 130,425 200,425" />
+    </g>
 
-    <!-- Extrema (Umkehrpunkte) als Weihnachtskugeln -->
-    <circle cx="219" cy="108" r="5" fill="#e50000" />
-    <circle cx="174" cy="148" r="5.5" fill="#0077cc" />
-    <circle cx="238" cy="198" r="6" fill="#ff8800" />
-    <circle cx="151" cy="253" r="6.5" fill="#9900cc" />
-    <circle cx="260" cy="310" r="7" fill="#e50000" />
-    <circle cx="125" cy="375" r="7.5" fill="#0077cc" />
+    <!-- Leuchtende Datenpunkte / Kugeln auf der Kurve -->
+    <g filter="url(#glow)">
+      <circle cx="212" cy="95" r="4" fill="#f43f5e" />
+      <circle cx="152" cy="175" r="4.5" fill="#38bdf8" />
+      <circle cx="272" cy="235" r="5" fill="#fbbf24" />
+      <circle cx="105" cy="300" r="5.5" fill="#c084fc" />
+      <circle cx="318" cy="368" r="6" fill="#f43f5e" />
+      <circle cx="95" cy="412" r="5" fill="#38bdf8" />
+    </g>
 
-    <!-- Stern als lokales Maximum bei (0, y_max) -->
-    <polygon points="200,62 205,76 220,76 208,85 212,99 200,90 188,99 192,85 180,76 195,76" 
-             fill="#ffcc00" stroke="#cc8800" stroke-width="1.2" />
+    <!-- Stern an der Spitze (0, H) -->
+    <polygon points="200,48 205,63 221,63 208,72 213,87 200,78 187,87 192,72 179,63 195,63" 
+             fill="#fde047" filter="url(#glow)" />
 
-    <!-- Mathematische Formel unten -->
-    <text x="200" y="498" text-anchor="middle" font-size="15" fill="#222">
-      x(t) = A · e<tspan dy="-5" font-size="11">-λt</tspan><tspan dy="5"> · sin(ωt)</tspan>
+    <!-- Parametrische Gleichung unten -->
+    <text x="200" y="492" text-anchor="middle" font-family="'Cambria Math', 'Times New Roman', serif" font-size="14" fill="#94a3b8">
+      r(t) = ( R(1 - t)·cos(ωt),  R(1 - t)·sin(ωt),  H·t )
     </text>
   </svg>
 </div>
+
 
   </div>
 
