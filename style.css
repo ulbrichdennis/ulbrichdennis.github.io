@@ -36,7 +36,6 @@ body {
   margin-bottom: 40px;
 }
 
-
 .section-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -49,7 +48,6 @@ body {
 .scroll-margin {
   scroll-margin-top: 75px;
 }
-
 
 .site-header {
   position: fixed;
@@ -106,7 +104,6 @@ body {
   color: var(--primary-color);
 }
 
-
 h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 
 .section-title { 
@@ -145,31 +142,9 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   flex-shrink: 0; 
 }
 
-
 .hero-text h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
 .subtitle-row { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-muted); }
 
-/* Wellengrafik rechts im Hero-Bereich */
-.hero-graphic {
-  margin-left: auto;
-  width: 350px; /* Vorher 240px – nutzt den freien Platz besser */
-  flex-shrink: 0;
-  display: flex;
-  align-items: stretch; /* Streckt die Grafik auf die volle Höhe des Hero-Bereichs */
-  mask-image: linear-gradient(to right, transparent, black 25%);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 25%);
-}
-
-.hero-graphic svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-  transform: scaleY(2.0); /* Erhöht die Wellenhöhe um 60 % – passe den Wert nach Wunsch an (z. B. 1.4 bis 2.0) */
-  transform-origin: center center;
-}
-.badge-work { background-color: #eff6ff; color: var(--primary-color); border: 1px solid #bfdbfe; padding: 1px 8px; border-radius: 9999px; font-size: 11px; font-weight: 600; }
-
-/* Links */
 .section-card a { 
   color: var(--primary-color); 
   text-decoration: none; 
@@ -181,7 +156,6 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   border-bottom: 1px solid var(--primary-color); 
 }
 
-/* Social Icons */
 .social-icons {
   display: flex;
   gap: 8px; 
@@ -211,7 +185,7 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 .social-icons .email:hover { background-color: var(--primary-color); border-color: var(--primary-color); }
 .social-icons .icon:hover svg, .social-icons .icon:hover i { fill: #ffffff !important; color: #ffffff !important; }
 
-/* Listen & Projekte */
+
 .clean-list { list-style: none; padding-left: 0; margin: 0; }
 .list-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
 .list-item:last-child { margin-bottom: 0; }
@@ -236,7 +210,7 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 .project-box:last-child { margin-bottom: 0; }
 .project-title { font-weight: 600; font-size: 14px; color: var(--primary-color); }
 
-/* Kompakte Timeline (CV) */
+
 .timeline { border-left: 2px solid var(--border-color); padding-left: 14px; margin-left: 4px; }
 .timeline-item { margin-bottom: 12px; position: relative; }
 .timeline-item::before {
@@ -253,23 +227,6 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 .cv-title { font-weight: 600; font-size: 14px; color: var(--primary-color); display: block; }
 .cv-meta { font-size: 12.5px; color: var(--text-muted); }
 
-/* Archiv-Hinweis */
-/* Archiv-Hinweis (an das kühle Blau-Grau-Design angepasst) */
-.archive-notice {
-  background-color: #f8fafc;
-  border: 1px solid var(--border-color);
-  border-left: 3px solid var(--primary-color);
-  border-radius: 6px;
-  padding: 12px 14px;
-  margin-top: 14px;
-  margin-bottom: 0;
-}
-
-.archive-notice p {
-  margin: 0;
-  color: var(--text-color);
-}
-
 .hero-status-note {
   margin: 8px 0 0 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -284,11 +241,6 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
     font-size: 11.5px;
     margin-top: 6px;
   }
-}
-
-.archive-notice strong { 
-  color: var(--primary-color);
-  font-weight: 600;
 }
 
 /* Footer */
