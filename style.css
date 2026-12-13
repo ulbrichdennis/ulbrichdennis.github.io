@@ -270,6 +270,21 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   color: var(--text-color);
 }
 
+.hero-status-note {
+  margin: 8px 0 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 440px;
+}
+
+@media (max-width: 640px) {
+  .hero-status-note {
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+}
+
 .archive-notice strong { 
   color: var(--primary-color);
   font-weight: 600;
