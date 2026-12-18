@@ -230,7 +230,7 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 .hero-status-note {
   margin: 8px 0 0 0;
   /* font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; */
-  font-size: 9.5px;
+  font-size: 11px;
   line-height: 1.5;
   color: var(--text-muted);
   max-width: 440px;
