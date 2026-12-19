@@ -400,3 +400,54 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   }
 }
 
+/* Dezente, wegklickbare Archiv-Zeile über About */
+.archive-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--primary-color);
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.archive-banner strong {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.archive-banner-close {
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  user-select: none;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.archive-banner-close:hover {
+  color: var(--primary-color);
+  background-color: #f1f5f9;
+}
+
+#dismiss-archive-notice:checked + .archive-banner {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .archive-banner {
+    padding: 9px 12px;
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+}
