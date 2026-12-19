@@ -57,12 +57,9 @@
 
     <main class="main-content">
 
-      <input type="checkbox" id="dismiss-archive-notice" hidden>
-<div class="archive-banner" role="note">
-  <span class="archive-banner-text">
-    <strong>Note:</strong> I have left academia — this site simply archives my past work and is no longer being updated.
-  </span>
-  <label for="dismiss-archive-notice" class="archive-banner-close" title="Dismiss notice" aria-label="Dismiss notice">&times;</label>
+      <div id="archive-notice" class="archive-note-line" role="note">
+  <span>ⓘ <strong>Left academia:</strong> This site simply archives my past work and is no longer being updated.</span>
+  <button type="button" class="archive-note-close" onclick="document.getElementById('archive-notice').style.display='none'" aria-label="Dismiss notice">&times;</button>
 </div>
 
       
