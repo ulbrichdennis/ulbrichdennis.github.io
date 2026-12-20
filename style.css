@@ -465,6 +465,20 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   color: var(--text-muted);
 }
 
+@media (max-width: 640px) {
+  .archive-note-line {
+    display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 4px 12px 4px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  }
+}
+
 .archive-note-line strong {
   color: var(--text-color);
   font-weight: 600;
