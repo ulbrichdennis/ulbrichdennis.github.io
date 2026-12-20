@@ -473,7 +473,7 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   gap: 12px;
   padding: 4px 4px 12px 4px;
   margin-bottom: 4px;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.45;
   color: var(--text-muted);
   }
