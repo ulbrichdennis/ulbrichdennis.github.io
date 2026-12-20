@@ -400,7 +400,7 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   }
 }
 
-/* Dezente, wegklickbare Archiv-Zeile über About */
+
 .archive-banner {
   display: flex;
   align-items: center;
@@ -452,7 +452,7 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   }
 }
 
-/* Schlichte, kastenlose Archiv-Zeile */
+
 .archive-note-line {
   display: flex;
   align-items: center;
@@ -467,13 +467,13 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 
 @media (max-width: 640px) {
   .archive-note-line {
-    display: flex;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 4px 4px 12px 4px;
   margin-bottom: 4px;
-  font-size: 12px;
+  font-size: 10px;
   line-height: 1.45;
   color: var(--text-muted);
   }
