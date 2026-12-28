@@ -32,3 +32,22 @@ details.section-card[open] > summary.section-title::after {
   content: "−";
   color: var(--primary-color);
 }
+
+details.section-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+details.section-card:not([open]):hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+details.section-card > summary.section-title::after {
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+details.section-card:not([open]) > summary.section-title:hover::after {
+  color: var(--primary-color);
+  transform: scale(1.15);
+}
