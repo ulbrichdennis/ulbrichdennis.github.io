@@ -56,7 +56,7 @@ details.section-card:not([open]) > summary.section-title:hover::after {
 @keyframes fadeSlideIn {
   from {
     opacity: 0;
-    transform: translateY(-6px);
+    transform: translateY(-10px);
   }
   to {
     opacity: 1;
@@ -64,6 +64,6 @@ details.section-card:not([open]) > summary.section-title:hover::after {
   }
 }
 
-details.section-card[open] > :not(summary) {
-  animation: fadeSlideIn 0.25s ease-out forwards;
+details.section-card[open] > *:not(summary) {
+  animation: fadeSlideIn 0.38s cubic-bezier(0.16, 1, 0.3, 1);
 }
