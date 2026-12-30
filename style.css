@@ -230,7 +230,6 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
 
 .hero-status-note {
   margin: 8px 0 0 0;
-  /* font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; */
   font-size: 14px; 
   line-height: 1.5;
   color: var(--text-muted);
@@ -401,7 +400,6 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   }
 }
 
-
 .archive-banner {
   display: flex;
   align-items: center;
@@ -453,7 +451,6 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   }
 }
 
-
 .archive-note-line {
   display: flex;
   align-items: center;
@@ -501,8 +498,6 @@ h1, h2, h3, h4 { color: var(--primary-color); margin-top: 0; }
   color: var(--primary-color);
   background-color: #e2e8f0;
 }
-
-
 
 details.section-card > summary.section-title {
   list-style: none;
@@ -556,7 +551,6 @@ details.section-card:not([open]) > summary.section-title:hover::after {
   color: var(--primary-color);
   transform: scale(1.15);
 }
-
 
 @keyframes fadeSlideIn {
   from {
